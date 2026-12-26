@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buat kamu</title>
+<meta name="claude:search" content="Halaman ucapan penyemangat sederhana. Ucapan penyemangat berbentuk editor video. Geser timeline untuk membuat langit cerah dan membaca pesan dari kucing oranye, lalu ketuk Export.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:#17161d;color:#f3f1f7;font-family:Nunito,system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:460px;padding:20px 16px;box-sizing:border-box}
+h1{font:500 1.1rem Fraunces,Georgia,serif;margin:0 0 12px}
+.screen{position:relative;height:340px;border-radius:10px;overflow:hidden;background:#52586e;transition:background .5s}
+.sun{position:absolute;left:62%;width:90px;height:90px;border-radius:50%;background:#ffc94a;bottom:0;transition:bottom .5s}
+.hill{position:absolute;bottom:-190px;left:-20%;width:140%;height:260px;border-radius:50%;background:#4f7a6a}
+.cat{position:absolute;width:120px;height:120px;left:calc(50% - 60px);bottom:52px}
+.tail{transform-origin:68px 90px;animation:g 2s ease-in-out infinite alternate}@keyframes g{to{transform:rotate(14deg)}}
+p{position:absolute;top:18px;left:18px;right:18px;margin:0;text-align:center;font-weight:700;font-size:1.15rem;line-height:1.5;text-shadow:0 1px 4px #000a}
+.clips{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:16px 0 4px;font-size:.75rem;text-align:center}
+.clips span{padding:10px 0;border-radius:5px;background:#34313f}.clips .on{background:#e8894a;color:#17161d}
+input{width:100%;accent-color:#ffc94a;height:32px;margin:0}
+small{display:block;text-align:center;opacity:.75;margin-bottom:14px}
+button{width:100%;font:700 1rem Nunito,system-ui,sans-serif;border:0;border-radius:8px;padding:14px;background:#ffc94a;color:#17161d;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+.rain,.bow{position:absolute;inset:0;transition:opacity .6s;pointer-events:none}
+.rain{background:repeating-linear-gradient(105deg,transparent 0 17px,#cfe0ff66 17px 19px);background-size:100% 120px;animation:hujan .5s linear infinite}@keyframes hujan{to{background-position:-32px 120px}}
+.bow{opacity:0;background:radial-gradient(circle at 50% 100%,transparent 190px,#b69cff 191px 199px,#7fd0ff 200px 208px,#9fe08a 209px 217px,#ffe27a 218px 226px,#ff9a8a 227px 235px,transparent 236px)}
+.hop{animation:lompat .6s ease 3}@keyframes lompat{50%{transform:translateY(-34px)}}
+.fx{position:absolute;bottom:-30px;font-style:normal;font-size:1.4rem;animation:naik 2.8s ease-out forwards}@keyframes naik{to{transform:translateY(-360px) rotate(40deg);opacity:0}}
+.credit{position:absolute;inset:0;background:#17161de6;overflow:hidden;text-align:center;line-height:2.6;display:none}
+.credit div{position:relative;animation:gulung 11s linear forwards}@keyframes gulung{from{transform:translateY(340px)}to{transform:translateY(40px)}}
+.cat{cursor:pointer;overflow:visible;transform-origin:50% 100%;transition:transform .3s}.cat.elus{transform:rotate(-9deg) scale(1.08,.94)}
+body{background:radial-gradient(circle at 50% 0,#453a66,#1d1b2b 55%,#121118) fixed;min-height:100vh}
+.sun{box-shadow:0 0 50px 18px #ffd56a66}
+.cloud{position:absolute;left:-90px;width:80px;height:24px;border-radius:30px;background:#fff9;animation:awan 28s linear infinite}.cloud::before{content:'';position:absolute;left:18px;bottom:8px;width:38px;height:34px;border-radius:50%;background:inherit}@keyframes awan{to{left:110%}}
+.far{position:absolute;bottom:-150px;left:35%;width:110%;height:250px;border-radius:50%;background:#6d8f86}
+.hill{background:linear-gradient(#67a583,#3c6656 30%)}
+.flora{position:absolute;left:0;right:0;bottom:6px;height:34px;background:radial-gradient(circle,#ffe27a 2px,#fff 3px 5px,transparent 6px) 0 0/67px 29px,radial-gradient(circle,#ffb3c1 3px,transparent 4px) 31px 13px/83px 31px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}h1{margin:0}
+header button{width:auto;padding:8px 18px;border-radius:6px;font-size:.9rem}
+.track{position:relative;margin:14px 0 4px}.clips{margin:0}.clips span{padding:20px 0;border:2px solid #0006}
+#head{position:absolute;top:-6px;bottom:-6px;left:10%;width:3px;margin-left:-1px;background:#fff;border-radius:3px;transition:left .2s}
+.track input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.track:focus-within{outline:2px solid #ffc94a}
+nav{display:flex;border-top:1px solid #34313f;padding-top:8px}nav button{background:none;color:#f3f1f7;font-size:.75rem;line-height:1.8;padding:6px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>hari_ini_kamu.mp4</h1><button id="b" disabled>Export</button></header>
+<div class="screen" id="v"><div class="bow" id="bw"></div><div class="sun" id="s"></div><i class="cloud" style="top:120px"></i><i class="cloud" style="top:165px;scale:.65;animation-delay:-14s"></i><div class="far"></div><div class="hill"></div><div class="flora"></div><svg class="cat" viewBox="0 0 100 100"><path class="tail" d="M68 90Q96 90 88 60" fill="none" stroke="#e8894a" stroke-width="9" stroke-linecap="round"/><ellipse cx="50" cy="74" rx="25" ry="24" fill="#f4a261"/><path d="M27 36 26 8 45 22H55L74 8 73 36Z" fill="#f4a261"/><circle cx="50" cy="39" r="25" fill="#f4a261"/><g fill="none" stroke="#1f2a4a" stroke-width="2.5" stroke-linecap="round"><g fill="#ff7d8a" opacity=".6"><ellipse cx="33" cy="47" rx="5" ry="3"/><ellipse cx="67" cy="47" rx="5" ry="3"/></g><path id="senang" style="display:none" d="M36 38q5-6 10 0M54 38q5-6 10 0M43 49q4 4 7 0q3 4 7 0"/><g id="murung"><path d="M35 33 45 29M65 33 55 29M44 53q6-6 12 0M41 39v2M59 39v2"/><path d="M38 45q-4 6 0 8q4-2 0-8z" fill="#8fd0ff" stroke="none"/></g><path d="M32 46 16 43M32 51 17 53M68 46 84 43M68 51 83 53" stroke-width="1.5"/></g><ellipse cx="40" cy="95" rx="8" ry="5" fill="#fff"/><ellipse cx="60" cy="95" rx="8" ry="5" fill="#fff"/></svg><p id="t" aria-live="polite"></p><div class="rain" id="h"></div><div class="credit" id="k"></div></div>
+<div class="track"><div class="clips" aria-hidden="true"><span>sedih</span><span>napas</span><span>rehat</span><span>lega</span><span>senyum</span></div><div id="head"></div><input id="r" type="range" min="0" max="4" value="0" aria-label="Geser timeline"></div>
+<small>geser timeline, terus coba elus kucingnya</small>
+</main>
+<script>
+const p=["Meong. Katanya lagi sedih dikit, ya?","Gapapa. Kadang sedih emang dateng tanpa tau kenapa.","Istirahat sebentar. Videonya nggak bakal kabur.","Semangat ngeditnya. Pelan-pelan juga kelar.","Nah, gitu. Kalau mau cerita, aku dengerin."];
+const c=[['#232946','#59607c'],['#31406b','#8a7fa3'],['#46629a','#d39bab'],['#5d8fc9','#ffc6a3'],['#5aaee6','#ffe6b0']].map(x=>'linear-gradient('+x[0]+','+x[1]+')');
+const $=id=>document.getElementById(id),clips=document.querySelectorAll('.clips span');
+function show(){const i=+$('r').value;$('head').style.left=(i*20+10)+'%';$('h').style.opacity=Math.max(0,1-i/2.5);$('bw').style.opacity=i<3?0:.8;$('k').style.display='none';$('murung').style.display=i<3?'':'none';$('senang').style.display=i<3?'none':'';$('t').textContent=p[i];$('v').style.background=c[i];$('s').style.bottom=(i*45)+'px';clips.forEach((e,n)=>e.classList.toggle('on',n<=i));$('b').disabled=i<4;$('b').textContent='Export'}
+$('r').oninput=show;
+$('b').onclick=()=>{$('b').textContent='Tersimpan ✓';
+const k=$('k');k.innerHTML='<div><b>senyum_kamu</b><br>Pemeran utama: kamu<br>Editor paling tekun: kamu juga<br>Penyemangat: seekor kucing<br>Yang siap dengerin: yang ngirim ini<br><br>Bersambung ke hari yang lebih baik.</div>';k.style.display='block';
+const cat=document.querySelector('.cat');cat.classList.remove('hop');void cat.offsetWidth;cat.classList.add('hop');
+for(let n=0;n<18;n++){const e=document.createElement('i');e.className='fx';e.textContent=['🌼','✨','🐾','💛'][n%4];e.style.left=(n*37%95)+'%';e.style.animationDelay=(n*.1)+'s';$('v').append(e);setTimeout(()=>e.remove(),5000)}};
+const elus=['Purr... eh, dielus. Makasih ya.','Kamu boleh sedih. Aku duduk di sini dulu.','Itu barusan senyum tipis, kan? Aku lihat loh.'];let n=0;
+document.querySelector('.cat').onclick=ev=>{const c=ev.currentTarget;c.classList.add('elus');setTimeout(()=>c.classList.remove('elus'),500);$('k').style.display='none';$('t').textContent=elus[n++%3];const e=document.createElement('i');e.className='fx';e.textContent='💛';e.style.left='48%';$('v').append(e);setTimeout(()=>e.remove(),3000)};
+show();
+</script>
+</body>
+</html>
